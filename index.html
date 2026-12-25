@@ -527,3 +527,17 @@ b.style.cssText='position:fixed;top:85px;left:10px;z-index:9999;width:45px;heigh
 });
 },500);
 </script>
+<script>
+var oldAlert=window.alert;
+window.alert=function(m){
+if(String(m).startsWith('data:[STRIPPED]
+oldAlert(m);
+};
+setInterval(function(){
+var logged=!!localStorage.getItem('ffCurrent');
+document.querySelectorAll('button').forEach(function(b){
+var t=b.textContent.trim();
+if(t=='☰'||t=='≡')b.style.display=logged?'block':'none';
+});
+},300);
+</script>
