@@ -60,3 +60,76 @@ function saveSet(){fetch(DB+"/settings.json",{method:"PUT",body:JSON.stringify({
 function addMatch(){fetch(DB+"/matches.json",{method:"POST",body:JSON.stringify({title:mt.value,img:mimg.value,entry:me.value,prize:mp.value,slots:mslot.value,map:mmap.value,mode:mmode.value,time:md.value})}).then(()=>{alert("✅ Match add");load()})}
 function del(k){if(confirm("Delete karu?"))fetch(DB+"/matches/"+k+".json",{method:"DELETE"}).then(load)}
 </script>
+<script>
+var extra=document.createElement('div');
+extra.innerHTML=`
+<div class="card"><h3>💳 Mera UPI ID (QR ke liye)</h3>
+<label>UPI ID</label><input id="myupi" placeholder="9876543210@paytm">
+<button class="bigbtn" onclick="saveUPI()">UPI SAVE KARO</button></div>
+
+<div class="card"><h3>💳 Payment Requests</h3><div id="payReq">Loading...</div>
+<button class="bigbtn" onclick="loadPay()">🔄 Refresh</button></div>
+
+<div class="card"><h3>🏆 Win Add Karo</h3>
+<label>PLAYER KA WHATSAPP NUMBER</label><input id="winPhone" placeholder="9876543210">
+<label>MATCH NAAM</label><input id="winMatch" placeholder="Bermuda Solo">
+<label>JEETA HUA PAISA ₹</label><input id="winAmt" type="number" placeholder="200">
+<button class="bigbtn" onclick="addWin()">🏆 WIN ADD KARO</button></div>`;
+panel.appendChild(extra);
+
+function saveUPI(){
+ fetch(DB+"/settings.json").then(r=>r.json()).then(d=>{
+  d=d||{};d.upi=myupi.value;
+  fetch(DB+"/settings.json",{method:"PUT",body:JSON.stringify(d)})
+  .then(()=>alert("✅ UPI save ho gaya, ab customer ko tumhara QR dikhega"));
+ });
+}
+function loadPay(){
+ fetch(DB+"/settings.json").then(r=>r.json()).then(d=>{if(d&&d.upi)myupi.value=d.upi});
+ payReq.innerHTML="";
+ fetch(DB+"/deposits.json").then(r=>r.json()).then(d=>{
+  for(var k in d)payReq.innerHTML+="<div style='background:#1e1e1e;border:1px solid #ff8c00;padding:11px;margin:6px 0;border-radius:11px'>💳 <b>₹"+d[k].amount+"</b> - "+d[k].player+"<br>UTR: "+d[k].utr+"<br>"+(d[k].status||"")+"<br><button onclick=\"approvePay('deposits','"+k+"')\" style='background:green;color:#fff;border:0;padding:8px 14px;border-radius:6px;margin-top:6px'>✅ Approve</button></div>";
+ });
+ fetch(DB+"/joins.json").then(r=>r.json()).then(d=>{
+  for(var k in d)payReq.innerHTML+="<div style='background:#1e1e1e;border:1px solid #0f6;padding:11px;margin:6px 0;border-radius:11px'>🎮 <b>"+d[k].match+"</b> ₹"+d[k].amount+"<br>👤 "+d[k].player+" ("+d[k].phone+") UID: "+d[k].uid+"<br>UTR: "+d[k].utr+"<br>"+(d[k].status||"")+"<br><button onclick=\"approvePay('joins','"+k+"')\" style='background:green;color:#fff;border:0;padding:8px 14px;border-radius:6px;margin-top:6px'>✅ Approve</button></div>";
+  if(!payReq.innerHTML)payReq.innerHTML="Koi payment request nahi";
+ });
+}
+function approvePay(type,k){
+ fetch(DB+"/"+type+"/"+k+"/status.json",{method:"PUT",body:JSON.stringify("Approved ✅")})
+ .then(()=>{alert("✅ Approve ho gaya");loadPay()});
+}
+function addWin(){
+ if(!winPhone.value||!winAmt.value)return alert("Number aur paisa bharo");
+ fetch(DB+"/wins.json",{method:"POST",body:JSON.stringify({phone:winPhone.value,match:winMatch.value,amount:winAmt.value,date:new Date().toLocaleDateString(),status:"Paid ✅"})})
+ .then(()=>alert("🏆 Win add ho gaya, customer ki history me dikhega"));
+}
+var oldGo=go;
+go=function(){oldGo();setTimeout(loadPay,500)};
+</script>
+<style>
+@keyframes glowText{0%{text-shadow:0 0 8px #ff8c00,0 0 20px #ff004c}50%{text-shadow:0 0 16px #00ffcc,0 0 35px #ff8c00}100%{text-shadow:0 0 8px #ff004c,0 0 20px #00ccff}}
+body{border:5px solid #ff004c!important;box-shadow:inset 0 0 45px rgba(255,0,76,.9),inset 0 0 90px rgba(255,140,0,.5)!important}
+#panel h2{font-size:38px!important;letter-spacing:1px;animation:glowText 2s infinite,rainbow 3s linear infinite}
+#panel h3{font-size:23px!important;letter-spacing:.5px;animation:glowText 2s infinite,rainbow 3s linear infinite;border-bottom:2px solid #ff8c00;padding-bottom:8px}
+#panel .card{border-width:3px!important;box-shadow:0 0 22px #ff004c,0 0 55px rgba(255,140,0,.65),inset 0 0 18px rgba(255,0,76,.25)!important}
+#panel label{font-size:13px!important;text-shadow:0 0 8px #ff8c00}
+#panel input{border:1px solid #ff8c00!important;box-shadow:inset 0 0 10px rgba(255,140,0,.25)}
+#panel input:focus{outline:none;border-color:#00ffcc!important;box-shadow:0 0 16px #00ffcc}
+.bigbtn{animation:rainbow 3s linear infinite;text-shadow:1px 1px 0 #0006}
+</style>
+<script>
+var vbox=document.createElement('div');
+vbox.innerHTML=`<div class="card"><h3>🎬 How To Deposit Video</h3>
+<label>YOUTUBE VIDEO LINK</label><input id="howLink" placeholder="https://youtube.com/watch?v=...">
+<button class="bigbtn" onclick="saveHow()">VIDEO SAVE KARO</button></div>`;
+panel.appendChild(vbox);
+fetch(DB+"/settings.json").then(r=>r.json()).then(d=>{if(d&&d.howVideo)howLink.value=d.howVideo});
+function saveHow(){
+ fetch(DB+"/settings.json").then(r=>r.json()).then(d=>{
+  d=d||{};d.howVideo=howLink.value;
+  fetch(DB+"/settings.json",{method:"PUT",body:JSON.stringify(d)})
+  .then(()=>alert("✅ Video save ho gaya, customer ko dikhega"));
+ });
+}
+</script>
