@@ -298,3 +298,13 @@ window.addEventListener('load',function(){
   },500);
 });
 </script>
+<script>
+window.addEventListener('load',function(){
+  document.querySelectorAll('a,button,p,div,span').forEach(function(e){
+    if(e.children.length===0 && (e.textContent.includes('Create Account') || e.textContent.includes('New here'))){
+      e.style.display='none';
+      if(e.parentElement) e.parentElement.style.display='none';
+    }
+  });
+});
+</script>
