@@ -289,33 +289,3 @@ e.style.display="block";e.click();
 },1500);
 }
 </script>
-<script>
-window.addEventListener('load',function(){
-  setTimeout(function(){
-    document.querySelectorAll('a,button,span,p,div').forEach(function(e){
-      if(e.children.length===0 && e.textContent.trim()==='Register'){ e.click(); }
-    });
-  },500);
-});
-</script>
-<script>
-window.addEventListener('load',function(){
-  document.querySelectorAll('a,button,p,div,span').forEach(function(e){
-    if(e.children.length===0 && (e.textContent.includes('Create Account') || e.textContent.includes('New here'))){
-      e.style.display='none';
-      if(e.parentElement) e.parentElement.style.display='none';
-    }
-  });
-});
-</script>
-<script>
-window.addEventListener('load',function(){
-  document.querySelectorAll('h1,h2,h3,div,p').forEach(function(e){
-    if(e.children.length===0 && e.textContent.trim().includes('Join Karo') && !e.textContent.includes('Khelo')){
-      let box=e;
-      for(let i=0;i<4;i++){ if(box.parentElement) box=box.parentElement; }
-      box.style.display='none';
-    }
-  });
-});
-</script>
