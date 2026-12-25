@@ -1,49 +1,62 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<body style="margin:0;background:linear-gradient(180deg,#0f0c29,#302b63);color:#fff;font-family:sans-serif;min-height:100vh">
-<div id="login" style="max-width:350px;margin:80px auto;background:rgba(255,255,255,.08);padding:30px;border-radius:20px;text-align:center">
-<div style="font-size:50px">👑</div><h2>Admin Login</h2><p style="color:#ccc">FF Tournament Control Panel</p>
-<input id="p" type="password" placeholder="Password" style="width:100%;padding:14px;border-radius:10px;border:0;margin:10px 0;box-sizing:border-box">
-<button onclick="go()" style="width:100%;padding:14px;background:linear-gradient(90deg,#ff512f,#dd2476);color:#fff;border:0;border-radius:10px;font-weight:bold;font-size:16px">LOGIN →</button></div>
+<style>
+@keyframes rainbow{0%{filter:hue-rotate(0deg)}100%{filter:hue-rotate(360deg)}}
+body{margin:0;background:radial-gradient(circle at 50% 0%,#2a1500,#0a0a0a 60%);color:#fff;font-family:sans-serif;min-height:100vh;border:4px solid #ff004c;box-shadow:inset 0 0 35px rgba(255,0,76,.8);animation:rainbow 3s linear infinite;box-sizing:border-box}
+.wrap{max-width:500px;margin:auto;padding:18px;box-sizing:border-box}
+.card{background:rgba(20,20,20,.92);border:2px solid #ff004c;border-radius:20px;padding:20px;margin:14px 0;box-shadow:0 0 18px #ff004c,0 0 45px rgba(255,0,76,.55);animation:rainbow 3s linear infinite}
+input{width:100%;padding:15px;margin:5px 0;background:#1c1c1c;color:#fff;border:1px solid #3a3a3a;border-radius:11px;box-sizing:border-box;font-size:15px}
+.bigbtn{width:100%;padding:16px;background:linear-gradient(90deg,#ff7b00,#ffb300);border:0;border-radius:11px;font-weight:bold;font-size:17px;letter-spacing:1px;box-shadow:0 0 18px rgba(255,140,0,.75);margin-top:10px}
+label{font-size:12px;color:#ffb300;letter-spacing:1px;font-weight:bold}
+h3{color:#ff8c00;animation:rainbow 3s linear infinite}
+</style>
+<div class="wrap">
+<div id="login">
+<div style="text-align:center;margin:25px 0">
+<div style="width:95px;height:95px;margin:auto;border:3px solid #ff8c00;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:48px;box-shadow:0 0 25px #ff8c00;background:#1a0f00">👑</div>
+<h1 style="margin:12px 0 2px;font-style:italic;font-size:34px">FF <span style="color:#ff8c00">TOURNAMENT</span></h1>
+<p style="color:#bbb;letter-spacing:4px;margin:4px">ADMIN • CONTROL • PANEL</p></div>
+<div class="card">
+<h3 style="text-align:center;margin-top:0">🔐 ADMIN LOGIN</h3>
+<label>ADMIN PASSWORD</label>
+<input id="p" type="password" placeholder="🔒  Password likho">
+<button class="bigbtn" onclick="go()">LOGIN →</button>
+<p style="text-align:center;color:#999;font-size:13px">Sirf Admin ke liye hai</p>
+</div></div>
 
-<div id="panel" style="display:none;padding:15px;max-width:600px;margin:auto">
-<h2>👑 Admin Panel</h2>
-<div style="background:rgba(255,255,255,.08);padding:15px;border-radius:15px;margin:10px 0">
-<h3>⚙️ Site Customize</h3>
-<input id="sname" placeholder="Site Naam" style="width:100%;padding:11px;margin:4px 0;border-radius:8px;border:0;box-sizing:border-box">
-<input id="sbanner" placeholder="Banner Photo Link (URL)" style="width:100%;padding:11px;margin:4px 0;border-radius:8px;border:0;box-sizing:border-box">
-<input id="snotice" placeholder="Notice (jaise: Aaj 8 baje match)" style="width:100%;padding:11px;margin:4px 0;border-radius:8px;border:0;box-sizing:border-box">
-<button onclick="saveSet()" style="width:100%;padding:12px;background:#00c853;color:#fff;border:0;border-radius:8px;font-weight:bold">SAVE KARO</button></div>
+<div id="panel" style="display:none">
+<h2 style="text-align:center;font-style:italic">👑 ADMIN <span style="color:#ff8c00">PANEL</span></h2>
+<div class="card"><h3>⚙️ Site Customize</h3>
+<label>SITE NAAM</label><input id="sname" placeholder="Site Naam">
+<label>BANNER PHOTO LINK</label><input id="sbanner" placeholder="Photo URL">
+<label>NOTICE</label><input id="snotice" placeholder="Notice likho">
+<button class="bigbtn" onclick="saveSet()">SAVE KARO</button></div>
 
-<div style="background:rgba(255,255,255,.08);padding:15px;border-radius:15px;margin:10px 0">
-<h3>➕ Naya Match</h3>
-<input id="mt" placeholder="Match Naam" style="width:100%;padding:11px;margin:4px 0;border-radius:8px;border:0;box-sizing:border-box">
-<input id="mimg" placeholder="Match Photo Link (URL)" style="width:100%;padding:11px;margin:4px 0;border-radius:8px;border:0;box-sizing:border-box">
-<input id="me" placeholder="Entry Fee ₹" type="number" style="width:100%;padding:11px;margin:4px 0;border-radius:8px;border:0;box-sizing:border-box">
-<input id="mp" placeholder="Prize ₹" type="number" style="width:100%;padding:11px;margin:4px 0;border-radius:8px;border:0;box-sizing:border-box">
-<input id="mslot" placeholder="Total Slots (48)" type="number" style="width:100%;padding:11px;margin:4px 0;border-radius:8px;border:0;box-sizing:border-box">
-<input id="mmap" placeholder="Map (Bermuda/Purgatory)" style="width:100%;padding:11px;margin:4px 0;border-radius:8px;border:0;box-sizing:border-box">
-<input id="mmode" placeholder="Mode (Solo/Duo/Squad)" style="width:100%;padding:11px;margin:4px 0;border-radius:8px;border:0;box-sizing:border-box">
-<input id="md" placeholder="Date Time" style="width:100%;padding:11px;margin:4px 0;border-radius:8px;border:0;box-sizing:border-box">
-<button onclick="addMatch()" style="width:100%;padding:12px;background:linear-gradient(90deg,#ff512f,#dd2476);color:#fff;border:0;border-radius:8px;font-weight:bold">MATCH ADD KARO</button></div>
+<div class="card"><h3>➕ Naya Match</h3>
+<label>MATCH NAAM</label><input id="mt" placeholder="Match Naam">
+<label>MATCH PHOTO LINK</label><input id="mimg" placeholder="Photo URL">
+<label>ENTRY FEE ₹</label><input id="me" type="number" placeholder="20">
+<label>PRIZE ₹</label><input id="mp" type="number" placeholder="200">
+<label>SLOTS</label><input id="mslot" type="number" placeholder="48">
+<label>MAP</label><input id="mmap" placeholder="Bermuda">
+<label>MODE</label><input id="mmode" placeholder="Solo / Duo / Squad">
+<label>DATE TIME</label><input id="md" placeholder="Aaj 8 baje">
+<button class="bigbtn" onclick="addMatch()">MATCH ADD KARO</button></div>
 
-<h3>👥 Players (<span id="pcount">0</span>)</h3><div id="users"></div>
-<h3>🎮 Matches</h3><div id="matches"></div>
+<div class="card"><h3>👥 Players (<span id="pcount">0</span>)</h3><div id="users"></div></div>
+<div class="card"><h3>🎮 Matches</h3><div id="matches"></div></div>
+<div class="card"><h3>✅ Join Karne Wale</h3><div id="joins"></div></div>
+</div>
 </div>
 <script>
 var DB="https://rahatff-22668-default-rtdb.firebaseio.com";
 function go(){if(p.value=="rahat123"){login.style.display="none";panel.style.display="block";load()}else alert("Galat password")}
 function load(){
 fetch(DB+"/settings.json").then(r=>r.json()).then(d=>{if(d){sname.value=d.name||"";sbanner.value=d.banner||"";snotice.value=d.notice||""}});
-fetch(DB+"/users.json").then(r=>r.json()).then(d=>{users.innerHTML="";var c=0;for(var k in d){c++;users.innerHTML+="<div style='background:rgba(255,255,255,.08);padding:12px;margin:6px 0;border-radius:12px'>👤 <b>"+d[k].name+"</b><br>🎮 UID: "+d[k].uid+"<br>📱 "+d[k].phone+"</div>"}pcount.innerText=c;if(!c)users.innerHTML="Koi player nahi"});
-fetch(DB+"/matches.json").then(r=>r.json()).then(d=>{matches.innerHTML="";for(var k in d){matches.innerHTML+="<div style='background:rgba(255,255,255,.08);padding:12px;margin:6px 0;border-radius:12px'>"+(d[k].img?"<img src='"+d[k].img+"' style='width:100%;border-radius:10px'>":"")+"<b>"+d[k].title+"</b><br>Entry ₹"+d[k].entry+" | Prize ₹"+d[k].prize+" | Slots "+(d[k].slots||"-")+"<br>"+(d[k].map||"")+" | "+(d[k].mode||"")+" | "+d[k].time+"<br><button onclick=\"del('"+k+"')\" style='background:red;color:#fff;border:0;padding:8px 15px;border-radius:6px;margin-top:6px'>Delete</button></div>"}});
+fetch(DB+"/users.json").then(r=>r.json()).then(d=>{users.innerHTML="";var c=0;for(var k in d){c++;users.innerHTML+="<div style='background:#1e1e1e;border:1px solid #ff8c00;padding:11px;margin:6px 0;border-radius:11px'>👤 <b>"+d[k].name+"</b><br>🎮 UID: "+d[k].uid+"<br>📱 "+d[k].phone+"</div>"}pcount.innerText=c;if(!c)users.innerHTML="Koi player nahi"});
+fetch(DB+"/matches.json").then(r=>r.json()).then(d=>{matches.innerHTML="";if(!d)matches.innerHTML="Koi match nahi";for(var k in d){var m=d[k];matches.innerHTML+="<div style='background:#1e1e1e;border:1px solid #ff8c00;padding:11px;margin:6px 0;border-radius:11px'>"+(m.img?"<img src='"+m.img+"' style='width:100%;border-radius:9px'>":"")+"<b>"+m.title+"</b><br>Entry ₹"+m.entry+" | Prize ₹"+m.prize+" | Slots "+(m.slots||"-")+"<br>"+(m.map||"")+" | "+(m.mode||"")+" | "+m.time+"<br><button onclick=\"del('"+k+"')\" style='background:red;color:#fff;border:0;padding:8px 15px;border-radius:6px;margin-top:6px'>Delete</button></div>"}});
+fetch(DB+"/joins.json").then(r=>r.json()).then(d=>{joins.innerHTML="";if(!d)joins.innerHTML="Abhi koi join nahi kiya";for(var k in d){joins.innerHTML+="<div style='padding:7px;border-bottom:1px solid #333'>👤 "+d[k].player+" → 🎮 "+d[k].match+"</div>"}});
 }
 function saveSet(){fetch(DB+"/settings.json",{method:"PUT",body:JSON.stringify({name:sname.value,banner:sbanner.value,notice:snotice.value})}).then(()=>alert("✅ Save ho gaya"))}
 function addMatch(){fetch(DB+"/matches.json",{method:"POST",body:JSON.stringify({title:mt.value,img:mimg.value,entry:me.value,prize:mp.value,slots:mslot.value,map:mmap.value,mode:mmode.value,time:md.value})}).then(()=>{alert("✅ Match add");load()})}
 function del(k){if(confirm("Delete karu?"))fetch(DB+"/matches/"+k+".json",{method:"DELETE"}).then(load)}
 </script>
-  <style>
-@keyframes rainbow{0%{filter:hue-rotate(0deg)}100%{filter:hue-rotate(360deg)}}
-.box,#authBox{border:2px solid #ff004c!important;box-shadow:0 0 18px #ff004c,0 0 45px rgba(255,0,76,.6)!important;animation:rainbow 3s linear infinite}
-h1,h2{animation:rainbow 3s linear infinite}
-button{animation:rainbow 4s linear infinite}
-  </style>
