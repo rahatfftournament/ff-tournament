@@ -133,3 +133,41 @@ function saveHow(){
  });
 }
 </script>
+<style>
+body{background:radial-gradient(circle at 50% 0%,#063d1e,#050505 65%)!important;border-color:#00e676!important;box-shadow:inset 0 0 40px rgba(0,230,118,.55)!important;animation:none!important}
+h1{color:#fff!important;text-shadow:0 0 14px rgba(0,230,118,.8)!important}
+h1 span,#panel h2 span{color:#00e676!important}
+.card{background:rgba(8,20,13,.96)!important;border:2px solid #00e676!important;box-shadow:0 0 20px rgba(0,230,118,.55)!important;animation:none!important;border-radius:22px!important}
+h3{color:#00e676!important;animation:none!important;border-color:#00e676!important}
+label{color:#00e676!important}
+input{background:#0d1510!important;border:1px solid #1f3d2a!important}
+input:focus{outline:none;border-color:#00e676!important;box-shadow:0 0 14px rgba(0,230,118,.7)!important}
+.bigbtn{background:linear-gradient(90deg,#00c853,#00e676)!important;color:#04150a!important;box-shadow:0 0 20px rgba(0,230,118,.75)!important;animation:none!important}
+</style>
+<script>
+go=function(){
+ fetch(DB+"/settings.json").then(r=>r.json()).then(d=>{
+  var real=(d&&d.adminPass)?d.adminPass:"rahat123";
+  if(p.value==real){
+   login.style.display="none";panel.style.display="block";load();
+   if(typeof loadPay=='function')setTimeout(loadPay,500);
+  }else alert("Galat password");
+ });
+};
+var pbox=document.createElement('div');
+pbox.innerHTML=`<div class="card"><h3>🔐 Admin Password Change</h3>
+<label>PURANA PASSWORD</label><input id="oldPass" type="password" placeholder="Purana password">
+<label>NAYA PASSWORD</label><input id="newPass" type="password" placeholder="Naya password">
+<button class="bigbtn" onclick="changePass()">PASSWORD CHANGE KARO</button></div>`;
+panel.appendChild(pbox);
+function changePass(){
+ if(!newPass.value)return alert("Naya password likho");
+ fetch(DB+"/settings.json").then(r=>r.json()).then(d=>{
+  d=d||{};var real=d.adminPass||"rahat123";
+  if(oldPass.value!=real)return alert("Purana password galat hai");
+  d.adminPass=newPass.value;
+  fetch(DB+"/settings.json",{method:"PUT",body:JSON.stringify(d)})
+  .then(()=>alert("✅ Password change ho gaya, naya password yaad rakhna"));
+ });
+}
+</script>
