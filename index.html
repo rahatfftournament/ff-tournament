@@ -578,3 +578,6 @@ roomBox.innerHTML='🎮 Room ID: '+room.id+'<br>🔑 Password: '+room.pass;
 });
 },5000);
 </script>
+<script>
+document.addEventListener('click',function(e){if(!e.target.textContent.includes('Payment Ho Gaya'))return;e.preventDefault();e.stopPropagation();var u=prompt('UTR number likho');if(!u)return;var name='',uid='';document.querySelectorAll('input').forEach(function(i){if(i.placeholder.includes('naam'))name=i.value;if(i.placeholder.includes('UID'))uid=i.value});var user=localStorage.getItem('ffCurrent')||'';fetch('https://rahatff-22668-default-rtdb.firebaseio.com/joins.json',{method:'POST',body:JSON.stringify({user:user,name:name,uid:uid,utr:u,status:'pending',time:Date.now()})}).then(function(r){alert(r.ok?'Join request bhej diya':'Error '+r.status)}).catch(function(x){alert('Net error')})},true);
+</script>
