@@ -45,3 +45,9 @@ function loadMatches(){fetch(DB+"/matches.json").then(r=>r.json()).then(d=>{matc
 function join(t){fetch(DB+"/joins.json",{method:"POST",body:JSON.stringify({player:localStorage.getItem("player"),match:t})}).then(()=>alert("✅ "+t+" join ho gaya!"))}
 var saved=localStorage.getItem("player");if(saved)enter(saved);
 </script>
+  <style>
+@keyframes rainbow{0%{filter:hue-rotate(0deg)}100%{filter:hue-rotate(360deg)}}
+.box,#authBox{border:2px solid #ff004c!important;box-shadow:0 0 18px #ff004c,0 0 45px rgba(255,0,76,.6)!important;animation:rainbow 3s linear infinite}
+h1,h2{animation:rainbow 3s linear infinite}
+button{animation:rainbow 4s linear infinite}
+  </style>
