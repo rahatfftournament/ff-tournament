@@ -175,3 +175,26 @@ function changePass(){
 document.querySelector('#login h1').innerHTML='RAHAT <span>ADMIN</span><br>LOGIN';
 document.querySelector('#login p').innerText='ADMIN • CONTROL • PANEL';
 </script>
+<script>
+document.querySelectorAll('input').forEach(function(inp){
+if((inp.placeholder||'').includes('Photo URL')){
+inp.style.display='none';
+var f=document.createElement('input');
+f.type='file';f.accept='image/*';
+f.style.cssText='width:100%;padding:12px;background:#222;color:#fff;border-radius:10px;margin:5px 0';
+inp.parentNode.insertBefore(f,inp);
+f.onchange=function(){
+var file=f.files[0];if(!file)return;
+var img=new Image();
+img.onload=function(){
+var c=document.createElement('canvas');
+var s=Math.min(1,800/img.width);
+c.width=img.width*s;c.height=img.height*s;
+c.getContext('2d').drawImage(img,0,0,c.width,c.height);
+inp.value=c.toDataURL('image/jpeg',0.7);
+alert('Photo lag gayi ✅');
+};
+img.src=URL.createObjectURL(file);
+};
+}});
+</script>
