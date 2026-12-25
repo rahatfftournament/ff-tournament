@@ -244,3 +244,20 @@ s.style.backgroundClip="text";
 });
 }
 </script>
+<script>
+document.querySelectorAll("div,h1,h2").forEach(function(e){
+if(e.innerText&&e.innerText.trim()=="FF TOURNAMENT"){
+e.innerText="𝐅𝐅 𝐓𝐎𝐔𝐑𝐍𝐀𝐌𝐄𝐍𝐓";
+e.style.whiteSpace="nowrap";
+e.style.fontSize="7.2vw";
+e.style.fontWeight="900";
+e.style.letterSpacing="0px";
+e.style.textAlign="center";
+e.style.background="linear-gradient(90deg,#ffea00,#ff6d00,#ff1744)";
+e.style.webkitBackgroundClip="text";
+e.style.backgroundClip="text";
+e.style.color="transparent";
+e.style.filter="drop-shadow(0 0 12px rgba(255,109,0,.8))";
+}
+});
+</script>
