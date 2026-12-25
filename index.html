@@ -401,3 +401,18 @@ if(a.textContent.includes('WhatsApp')||a.textContent.includes('Telegram'))a.styl
 });
 }
 </script>
+<script>
+document.querySelectorAll('h1,h2,h3,div').forEach(function(e){
+if(e.textContent.trim()=='🎮 Join Karo'||e.textContent.trim()=='Join Karo'){
+var card=e.parentElement;
+card.style.display='none';
+card.id='joinCard';
+}
+});
+document.addEventListener('click',function(ev){
+if(ev.target.tagName=='BUTTON'&&/join/i.test(ev.target.textContent)){
+var c=document.getElementById('joinCard');
+if(c){c.style.display='block';c.scrollIntoView({behavior:'smooth'})}
+}
+});
+</script>
