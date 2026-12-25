@@ -291,9 +291,9 @@ e.style.display="block";e.click();
 </script>
 <script>
 setInterval(function(){
-var a=document.getElementById('authPage');
+var a=document.getElementById('authBox');
 var loginHoGaya=a&&getComputedStyle(a).display=='none';
-document.querySelectorAll('h2').forEach(function(h){
+document.querySelectorAll('h3').forEach(function(h){
 if(h.textContent.includes('Join Karo')){
 var box=h.closest('div');
 if(box)box.style.display=loginHoGaya?'':'none';
