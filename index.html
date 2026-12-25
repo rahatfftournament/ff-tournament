@@ -350,3 +350,44 @@ w.textContent='💬 WhatsApp Support';
 w.style.cssText='position:fixed;bottom:80px;right:20px;background:#25D366;color:#fff;padding:14px 20px;border-radius:30px;font-weight:bold;text-decoration:none;z-index:9999;box-shadow:0 4px 15px rgba(0,0,0,.4)';
 document.body.appendChild(w);
 </script>
+<script>
+var mb=document.createElement('button');
+mb.textContent='☰';
+mb.style.cssText='position:fixed;top:15px;left:15px;z-index:10001;background:#ff4757;color:#fff;border:0;width:45px;height:45px;border-radius:10px;font-size:22px';
+document.body.appendChild(mb);
+var menu=document.createElement('div');
+menu.style.cssText='position:fixed;top:0;left:-280px;width:260px;height:100%;background:#14142b;color:#fff;z-index:10002;transition:.3s;padding:20px;box-shadow:2px 0 15px rgba(0,0,0,.5)';
+menu.innerHTML='<h2>🎮 Menu</h2><div id="mi"></div>';
+document.body.appendChild(menu);
+var box=document.createElement('div');
+box.style.cssText='display:none;position:fixed;inset:0;background:rgba(0,0,0,.8);z-index:10003;padding:20px';
+box.innerHTML='<div style="background:#1a1a2e;color:#fff;border-radius:15px;padding:20px;max-height:90%;overflow:auto"><button id="bx" style="float:right;background:red;color:#fff;border:0;border-radius:50%;width:32px;height:32px">✕</button><div id="bc"></div></div>';
+document.body.appendChild(box);
+document.getElementById('bx').onclick=function(){box.style.display='none'};
+function show(t){document.getElementById('bc').innerHTML=t;box.style.display='block';menu.style.left='-280px'}
+function history(){
+var h='<h3>📜 Payment History</h3>',found=false;
+for(var i=0;i<localStorage.length;i++){
+var k=localStorage.key(i);
+if(/trans|history|payment|deposit|wallet/i.test(k)){
+h+='<p><b>'+k+':</b><br>'+localStorage.getItem(k)+'</p>';found=true;
+}}
+if(!found)h+='<p>Abhi koi payment history nahi hai.</p>';
+show(h);
+}
+var items=[
+['🏠 Home',function(){menu.style.left='-280px'}],
+['📜 Payment History',history],
+['💳 How to Deposit',function(){show('<h3>💳 How to Deposit</h3><p>'+(localStorage.getItem('depositGuide')||'1. Wallet pe jao<br>2. Amount dalo<br>3. QR pe payment karo<br>4. UTR number dalke submit karo')+'</p>')}],
+['🎮 How to Join Tournament',function(){show('<h3>🎮 How to Join</h3><p>'+(localStorage.getItem('joinGuide')||'1. Match choose karo<br>2. Join dabao<br>3. Apna FF UID dalo<br>4. Room ID match se pehle milega')+'</p>')}],
+['🛟 Support',function(){show('<h3>🛟 Support</h3><p><a style="color:#25D366" href="https://wa.me/91'+(localStorage.getItem('whatsappNum')||'8787348564')+'">💬 WhatsApp Karo</a></p><p><a style="color:#229ED9" href="'+(localStorage.getItem('telegramLink')||'https://t.me/tm_rahat')+'">✈️ Telegram Karo</a></p>')}]
+];
+items.forEach(function(it){
+var b=document.createElement('button');
+b.textContent=it[0];
+b.style.cssText='display:block;width:100%;text-align:left;background:#23234a;color:#fff;border:0;padding:14px;margin:8px 0;border-radius:10px;font-size:16px';
+b.onclick=it[1];
+menu.querySelector('#mi').appendChild(b);
+});
+mb.onclick=function(){menu.style.left=menu.style.left=='0px'?'-280px':'0px'};
+</script>
