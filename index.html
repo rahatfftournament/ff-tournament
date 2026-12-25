@@ -457,3 +457,10 @@ return '<div style="background:#1a1a2e;padding:15px;margin:10px 0;border-radius:
 }
 setTimeout(loadMatches,1000);
 </script>
+<script>
+setTimeout(function(){
+var k=[];
+for(var i=0;i<localStorage.length;i++)k.push(localStorage.key(i));
+alert('Data: '+k.join(', '));
+},2000);
+</script>
