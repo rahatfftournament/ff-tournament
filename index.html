@@ -508,3 +508,10 @@ location.href=location.pathname+'?v=21';
 }
 },true);
 </script>
+<script>
+setInterval(function(){
+document.querySelectorAll('div').forEach(function(d){
+if(d.textContent.startsWith('DATA:'))d.style.display='none';
+});
+},300);
+</script>
