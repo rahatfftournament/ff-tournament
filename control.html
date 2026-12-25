@@ -198,3 +198,16 @@ img.src=URL.createObjectURL(file);
 };
 }});
 </script>
+<script>
+var d=document.createElement('div');
+d.style.cssText='background:#1a1a2e;padding:15px;margin:10px;border-radius:12px;color:#fff';
+d.innerHTML='<h3>✈️ Telegram Link</h3><input id="tgLink" style="width:100%;padding:12px;border-radius:8px;margin:8px 0"><h3>💬 WhatsApp Number</h3><input id="waNum" style="width:100%;padding:12px;border-radius:8px;margin:8px 0"><button id="supSave" style="width:100%;padding:12px;background:#25D366;color:#fff;border:0;border-radius:8px;font-weight:bold">Save Karo</button>';
+document.body.prepend(d);
+document.getElementById('tgLink').value=localStorage.getItem('telegramLink')||'https://t.me/tm_rahat';
+document.getElementById('waNum').value=localStorage.getItem('whatsappNum')||'8787348564';
+document.getElementById('supSave').onclick=function(){
+localStorage.setItem('telegramLink',document.getElementById('tgLink').value.trim());
+localStorage.setItem('whatsappNum',document.getElementById('waNum').value.trim());
+alert('Save ho gaya ✅');
+};
+</script>
