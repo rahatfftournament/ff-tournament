@@ -515,3 +515,15 @@ if(d.textContent.startsWith('DATA:'))d.style.display='none';
 });
 },300);
 </script>
+<style>
+body{padding-bottom:140px!important}
+</style>
+<script>
+setInterval(function(){
+document.querySelectorAll('button').forEach(function(b){
+if(b.textContent=='☰'){
+b.style.cssText='position:fixed;top:85px;left:10px;z-index:9999;width:45px;height:45px;border-radius:10px';
+}
+});
+},500);
+</script>
