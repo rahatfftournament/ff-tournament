@@ -240,3 +240,19 @@ localStorage.setItem('supportOn',g('cSup').checked?'on':'off');
 alert('Sab save ho gaya ✅');
 };
 </script>
+<script>
+function hideBox(){
+document.querySelectorAll('div').forEach(function(d){
+if(d.textContent.includes('Customer Site Control')||d.textContent.includes('Telegram Support Link')){
+d.dataset.ctrl='1';d.style.display='none';
+}
+});
+}
+hideBox();
+setInterval(function(){
+var logged=/logout|match banao|create match|add match/i.test(document.body.innerText);
+document.querySelectorAll('[data-ctrl]').forEach(function(d){
+d.style.display=logged?'block':'none';
+});
+},1000);
+</script>
