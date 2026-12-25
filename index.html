@@ -416,3 +416,19 @@ if(c){c.style.display='block';c.scrollIntoView({behavior:'smooth'})}
 }
 });
 </script>
+<script>
+document.querySelectorAll('button').forEach(function(b){
+if(b.textContent.includes('How to Deposit')){
+b.onclick=function(){
+var l=localStorage.getItem('depositVideo');
+if(l)window.open(l,'_blank');else alert('Video jald aayega');
+};
+}
+if(b.textContent.includes('How to Join')){
+b.onclick=function(){
+var l=localStorage.getItem('joinVideo');
+if(l)window.open(l,'_blank');else alert('Video jald aayega');
+};
+}
+});
+</script>
