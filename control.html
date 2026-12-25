@@ -256,3 +256,21 @@ d.style.display=logged?'block':'none';
 });
 },1000);
 </script>
+<script>
+document.addEventListener('click',function(e){
+if(e.target.tagName=='BUTTON'&&/login/i.test(e.target.textContent)){
+setTimeout(function(){sessionStorage.setItem('adminLogged','1')},1500);
+}
+});
+setInterval(function(){
+var show=sessionStorage.getItem('adminLogged')=='1';
+document.querySelectorAll('div').forEach(function(d){
+var t=d.textContent;
+if(!d.querySelector('input'))return;
+if(t.includes('Customer Site Control')&&d.querySelector('textarea'))
+d.style.display=show?'block':'none';
+if(t.includes('Telegram Link')&&t.includes('WhatsApp Number')&&!t.includes('Customer Site Control')&&d.querySelectorAll('input').length==2)
+d.style.display=show?'block':'none';
+});
+},200);
+</script>
