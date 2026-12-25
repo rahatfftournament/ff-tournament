@@ -207,3 +207,18 @@ return "<p>👤 <b>"+x.username+"</b> | UID: "+x.uid+"<br><small>"+(x.time||"")+
 }
 setInterval(loadRegs,5000);loadRegs();
 </script>
+<script>
+document.querySelectorAll("*").forEach(function(e){
+if(e.children.length==0&&e.innerText&&e.innerText.trim()=="FF TOURNAMENT"){
+e.style.fontSize="44px";
+e.style.fontWeight="900";
+e.style.letterSpacing="2px";
+e.style.background="linear-gradient(90deg,#ffea00,#ff6d00,#ff1744)";
+e.style.webkitBackgroundClip="text";
+e.style.backgroundClip="text";
+e.style.color="transparent";
+e.style.filter="drop-shadow(0 0 12px rgba(255,109,0,.8))";
+e.style.textAlign="center";
+}
+});
+</script>
