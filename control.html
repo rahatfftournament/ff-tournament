@@ -292,10 +292,10 @@ v.style.display=sessionStorage.getItem('adminLogged')=='1'?'block':'none';
 </script>
 <script>
 var DB='https://rahatff-22668-default-rtdb.firebaseio.com/';
-var p=document.createElement('div');
-p.style.cssText='background:#111;color:#fff;padding:15px;margin:10px;border-radius:12px';
-p.innerHTML='<h3>🔔 Join Requests</h3><div id="joinList">Load ho raha hai...</div><h3>🎮 Room ID / Password</h3><input id="roomId" placeholder="Room ID" style="width:100%;padding:12px;margin:5px 0"><input id="roomPass" placeholder="Password" style="width:100%;padding:12px;margin:5px 0"><button id="roomSave" style="width:100%;padding:12px;background:#00c853;color:#fff;border:0;font-weight:bold">Room Bhej Do</button>';
-document.body.prepend(p);
+var panel=document.createElement('div');
+panel.style.cssText='background:#111;color:#fff;padding:15px;margin:10px;border-radius:12px';
+panel.innerHTML='<h3>🔔 Join Requests</h3><div id="joinList">Load ho raha hai...</div><h3>🎮 Room ID / Password</h3><input id="roomId" placeholder="Room ID" style="width:100%;padding:12px;margin:5px 0"><input id="roomPass" placeholder="Password" style="width:100%;padding:12px;margin:5px 0"><button id="roomSave" style="width:100%;padding:12px;background:#00c853;color:#fff;border:0;font-weight:bold">Room Bhej Do</button>';
+document.body.prepend(panel);
 function loadJoins(){
 fetch(DB+'joins.json').then(r=>r.json()).then(function(d){
 var h='';
