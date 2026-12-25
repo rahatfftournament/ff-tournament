@@ -289,3 +289,12 @@ e.style.display="block";e.click();
 },1500);
 }
 </script>
+<script>
+window.addEventListener('load',function(){
+  setTimeout(function(){
+    document.querySelectorAll('a,button,span,p,div').forEach(function(e){
+      if(e.children.length===0 && e.textContent.trim()==='Register'){ e.click(); }
+    });
+  },500);
+});
+</script>
