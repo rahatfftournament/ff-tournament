@@ -321,4 +321,7 @@ document.addEventListener('click',function(e){if(!e.target.textContent.includes(
 <script>
 document.addEventListener('click',function(e){if(e.target.textContent.trim()!='Login')return;e.preventDefault();e.stopPropagation();var ins=e.target.parentElement.querySelectorAll('input');var u=ins[0]?ins[0].value:'';if(!u)return alert('Username likho');localStorage.setItem('ffCurrent',u);document.querySelectorAll('*').forEach(function(x){if(x.style&&x.style.display=='none')x.style.display='block'});alert('Login ho gaya '+u)},true);
 </script>
+<script>
+document.addEventListener('click',function(e){if(!e.target.textContent.includes('LOGIN'))return;e.preventDefault();e.stopPropagation();document.querySelectorAll('*').forEach(function(x){if(x.style&&x.style.display=='none')x.style.display='block'});alert('Admin khul gaya, neeche scroll karo')},true);
+</script>
 
