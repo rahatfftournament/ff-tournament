@@ -222,3 +222,25 @@ e.style.textAlign="center";
 }
 });
 </script>
+<script>
+var t=null;
+document.querySelectorAll("div,h1,h2").forEach(function(e){
+if(e.innerText&&e.innerText.trim()=="FF TOURNAMENT")t=e;
+});
+if(t){
+t.style.fontSize="42px";
+t.style.fontWeight="900";
+t.style.letterSpacing="1px";
+t.style.background="linear-gradient(90deg,#ffea00,#ff6d00,#ff1744)";
+t.style.webkitBackgroundClip="text";
+t.style.backgroundClip="text";
+t.style.color="transparent";
+t.style.filter="drop-shadow(0 0 12px rgba(255,109,0,.8))";
+t.querySelectorAll("*").forEach(function(s){
+s.style.color="transparent";
+s.style.background="inherit";
+s.style.webkitBackgroundClip="text";
+s.style.backgroundClip="text";
+});
+}
+</script>
