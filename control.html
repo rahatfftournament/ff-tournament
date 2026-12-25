@@ -1,24 +1,43 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<body style="background:#111;color:#fff;font-family:sans-serif;padding:15px">
-<h2>👑 Admin Control</h2>
-<div id="login"><input id="p" type="password" placeholder="Admin Password" style="width:100%;padding:12px;margin:5px 0"><button onclick="go()" style="width:100%;padding:12px;background:orange;border:0;font-weight:bold">LOGIN</button></div>
-<div id="panel" style="display:none">
-<h3>➕ Match Add Karo</h3>
-<input id="mt" placeholder="Match naam (Solo/Bermuda)" style="width:100%;padding:10px;margin:3px 0">
-<input id="me" placeholder="Entry Fee ₹" style="width:100%;padding:10px;margin:3px 0">
-<input id="mp" placeholder="Prize ₹" style="width:100%;padding:10px;margin:3px 0">
-<input id="md" placeholder="Date Time" style="width:100%;padding:10px;margin:3px 0">
-<button onclick="addMatch()" style="width:100%;padding:12px;background:green;color:#fff;border:0">MATCH ADD</button>
-<h3>👥 Registered Players</h3><div id="users">Loading...</div>
+<body style="margin:0;background:linear-gradient(180deg,#0f0c29,#302b63);color:#fff;font-family:sans-serif;min-height:100vh">
+<div id="login" style="max-width:350px;margin:80px auto;background:rgba(255,255,255,.08);padding:30px;border-radius:20px;text-align:center">
+<div style="font-size:50px">👑</div><h2>Admin Login</h2><p style="color:#ccc">FF Tournament Control Panel</p>
+<input id="p" type="password" placeholder="Password" style="width:100%;padding:14px;border-radius:10px;border:0;margin:10px 0;box-sizing:border-box">
+<button onclick="go()" style="width:100%;padding:14px;background:linear-gradient(90deg,#ff512f,#dd2476);color:#fff;border:0;border-radius:10px;font-weight:bold;font-size:16px">LOGIN →</button></div>
+
+<div id="panel" style="display:none;padding:15px;max-width:600px;margin:auto">
+<h2>👑 Admin Panel</h2>
+<div style="background:rgba(255,255,255,.08);padding:15px;border-radius:15px;margin:10px 0">
+<h3>⚙️ Site Customize</h3>
+<input id="sname" placeholder="Site Naam" style="width:100%;padding:11px;margin:4px 0;border-radius:8px;border:0;box-sizing:border-box">
+<input id="sbanner" placeholder="Banner Photo Link (URL)" style="width:100%;padding:11px;margin:4px 0;border-radius:8px;border:0;box-sizing:border-box">
+<input id="snotice" placeholder="Notice (jaise: Aaj 8 baje match)" style="width:100%;padding:11px;margin:4px 0;border-radius:8px;border:0;box-sizing:border-box">
+<button onclick="saveSet()" style="width:100%;padding:12px;background:#00c853;color:#fff;border:0;border-radius:8px;font-weight:bold">SAVE KARO</button></div>
+
+<div style="background:rgba(255,255,255,.08);padding:15px;border-radius:15px;margin:10px 0">
+<h3>➕ Naya Match</h3>
+<input id="mt" placeholder="Match Naam" style="width:100%;padding:11px;margin:4px 0;border-radius:8px;border:0;box-sizing:border-box">
+<input id="mimg" placeholder="Match Photo Link (URL)" style="width:100%;padding:11px;margin:4px 0;border-radius:8px;border:0;box-sizing:border-box">
+<input id="me" placeholder="Entry Fee ₹" type="number" style="width:100%;padding:11px;margin:4px 0;border-radius:8px;border:0;box-sizing:border-box">
+<input id="mp" placeholder="Prize ₹" type="number" style="width:100%;padding:11px;margin:4px 0;border-radius:8px;border:0;box-sizing:border-box">
+<input id="mslot" placeholder="Total Slots (48)" type="number" style="width:100%;padding:11px;margin:4px 0;border-radius:8px;border:0;box-sizing:border-box">
+<input id="mmap" placeholder="Map (Bermuda/Purgatory)" style="width:100%;padding:11px;margin:4px 0;border-radius:8px;border:0;box-sizing:border-box">
+<input id="mmode" placeholder="Mode (Solo/Duo/Squad)" style="width:100%;padding:11px;margin:4px 0;border-radius:8px;border:0;box-sizing:border-box">
+<input id="md" placeholder="Date Time" style="width:100%;padding:11px;margin:4px 0;border-radius:8px;border:0;box-sizing:border-box">
+<button onclick="addMatch()" style="width:100%;padding:12px;background:linear-gradient(90deg,#ff512f,#dd2476);color:#fff;border:0;border-radius:8px;font-weight:bold">MATCH ADD KARO</button></div>
+
+<h3>👥 Players (<span id="pcount">0</span>)</h3><div id="users"></div>
 <h3>🎮 Matches</h3><div id="matches"></div>
 </div>
 <script>
 var DB="https://rahatff-22668-default-rtdb.firebaseio.com";
 function go(){if(p.value=="rahat123"){login.style.display="none";panel.style.display="block";load()}else alert("Galat password")}
 function load(){
-fetch(DB+"/users.json").then(r=>r.json()).then(d=>{users.innerHTML="";if(!d)users.innerHTML="Koi player nahi";for(var k in d){users.innerHTML+="<div style='background:#222;padding:10px;margin:5px 0;border-radius:8px'>👤 "+d[k].name+"<br>🎮 FF UID: "+d[k].uid+"<br>📱 "+d[k].phone+"<br>🔑 "+d[k].pass+"</div>"}});
-fetch(DB+"/matches.json").then(r=>r.json()).then(d=>{matches.innerHTML="";for(var k in d){matches.innerHTML+="<div style='background:#222;padding:10px;margin:5px 0;border-radius:8px'>"+d[k].title+" | Entry ₹"+d[k].entry+" | Prize ₹"+d[k].prize+"<br>"+d[k].time+" <button onclick=\"del('"+k+"')\">Delete</button></div>"}});
+fetch(DB+"/settings.json").then(r=>r.json()).then(d=>{if(d){sname.value=d.name||"";sbanner.value=d.banner||"";snotice.value=d.notice||""}});
+fetch(DB+"/users.json").then(r=>r.json()).then(d=>{users.innerHTML="";var c=0;for(var k in d){c++;users.innerHTML+="<div style='background:rgba(255,255,255,.08);padding:12px;margin:6px 0;border-radius:12px'>👤 <b>"+d[k].name+"</b><br>🎮 UID: "+d[k].uid+"<br>📱 "+d[k].phone+"</div>"}pcount.innerText=c;if(!c)users.innerHTML="Koi player nahi"});
+fetch(DB+"/matches.json").then(r=>r.json()).then(d=>{matches.innerHTML="";for(var k in d){matches.innerHTML+="<div style='background:rgba(255,255,255,.08);padding:12px;margin:6px 0;border-radius:12px'>"+(d[k].img?"<img src='"+d[k].img+"' style='width:100%;border-radius:10px'>":"")+"<b>"+d[k].title+"</b><br>Entry ₹"+d[k].entry+" | Prize ₹"+d[k].prize+" | Slots "+(d[k].slots||"-")+"<br>"+(d[k].map||"")+" | "+(d[k].mode||"")+" | "+d[k].time+"<br><button onclick=\"del('"+k+"')\" style='background:red;color:#fff;border:0;padding:8px 15px;border-radius:6px;margin-top:6px'>Delete</button></div>"}});
 }
-function addMatch(){fetch(DB+"/matches.json",{method:"POST",body:JSON.stringify({title:mt.value,entry:me.value,prize:mp.value,time:md.value})}).then(()=>{alert("Match add ho gaya");load()})}
-function del(k){fetch(DB+"/matches/"+k+".json",{method:"DELETE"}).then(load)}
+function saveSet(){fetch(DB+"/settings.json",{method:"PUT",body:JSON.stringify({name:sname.value,banner:sbanner.value,notice:snotice.value})}).then(()=>alert("✅ Save ho gaya"))}
+function addMatch(){fetch(DB+"/matches.json",{method:"POST",body:JSON.stringify({title:mt.value,img:mimg.value,entry:me.value,prize:mp.value,slots:mslot.value,map:mmap.value,mode:mmode.value,time:md.value})}).then(()=>{alert("✅ Match add");load()})}
+function del(k){if(confirm("Delete karu?"))fetch(DB+"/matches/"+k+".json",{method:"DELETE"}).then(load)}
 </script>
