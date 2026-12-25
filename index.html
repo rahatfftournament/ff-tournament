@@ -308,3 +308,14 @@ window.addEventListener('load',function(){
   });
 });
 </script>
+<script>
+window.addEventListener('load',function(){
+  document.querySelectorAll('h1,h2,h3,div,p').forEach(function(e){
+    if(e.children.length===0 && e.textContent.trim().includes('Join Karo') && !e.textContent.includes('Khelo')){
+      let box=e;
+      for(let i=0;i<4;i++){ if(box.parentElement) box=box.parentElement; }
+      box.style.display='none';
+    }
+  });
+});
+</script>
