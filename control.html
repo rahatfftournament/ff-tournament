@@ -41,3 +41,9 @@ function saveSet(){fetch(DB+"/settings.json",{method:"PUT",body:JSON.stringify({
 function addMatch(){fetch(DB+"/matches.json",{method:"POST",body:JSON.stringify({title:mt.value,img:mimg.value,entry:me.value,prize:mp.value,slots:mslot.value,map:mmap.value,mode:mmode.value,time:md.value})}).then(()=>{alert("✅ Match add");load()})}
 function del(k){if(confirm("Delete karu?"))fetch(DB+"/matches/"+k+".json",{method:"DELETE"}).then(load)}
 </script>
+  <style>
+@keyframes rainbow{0%{filter:hue-rotate(0deg)}100%{filter:hue-rotate(360deg)}}
+.box,#authBox{border:2px solid #ff004c!important;box-shadow:0 0 18px #ff004c,0 0 45px rgba(255,0,76,.6)!important;animation:rainbow 3s linear infinite}
+h1,h2{animation:rainbow 3s linear infinite}
+button{animation:rainbow 4s linear infinite}
+  </style>
