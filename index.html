@@ -261,3 +261,16 @@ e.style.filter="drop-shadow(0 0 12px rgba(255,109,0,.8))";
 }
 });
 </script>
+<script>
+var isAdminPage=location.search.includes("admin=1");
+var adminBtn=null;
+document.querySelectorAll("button,a,div").forEach(function(e){
+if(e.children.length==0&&e.innerText&&e.innerText.toUpperCase().includes("ADMIN")&&e.innerText.length<30){
+adminBtn=e;
+if(!isAdminPage)e.style.display="none";
+}
+});
+if(isAdminPage&&adminBtn){
+setTimeout(function(){adminBtn.click()},1000);
+}
+</script>
