@@ -1,0 +1,24 @@
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<body style="background:#111;color:#fff;font-family:sans-serif;padding:15px">
+<h2>👑 Admin Control</h2>
+<div id="login"><input id="p" type="password" placeholder="Admin Password" style="width:100%;padding:12px;margin:5px 0"><button onclick="go()" style="width:100%;padding:12px;background:orange;border:0;font-weight:bold">LOGIN</button></div>
+<div id="panel" style="display:none">
+<h3>➕ Match Add Karo</h3>
+<input id="mt" placeholder="Match naam (Solo/Bermuda)" style="width:100%;padding:10px;margin:3px 0">
+<input id="me" placeholder="Entry Fee ₹" style="width:100%;padding:10px;margin:3px 0">
+<input id="mp" placeholder="Prize ₹" style="width:100%;padding:10px;margin:3px 0">
+<input id="md" placeholder="Date Time" style="width:100%;padding:10px;margin:3px 0">
+<button onclick="addMatch()" style="width:100%;padding:12px;background:green;color:#fff;border:0">MATCH ADD</button>
+<h3>👥 Registered Players</h3><div id="users">Loading...</div>
+<h3>🎮 Matches</h3><div id="matches"></div>
+</div>
+<script>
+var DB="https://rahatff-22668-default-rtdb.firebaseio.com";
+function go(){if(p.value=="rahat123"){login.style.display="none";panel.style.display="block";load()}else alert("Galat password")}
+function load(){
+fetch(DB+"/users.json").then(r=>r.json()).then(d=>{users.innerHTML="";if(!d)users.innerHTML="Koi player nahi";for(var k in d){users.innerHTML+="<div style='background:#222;padding:10px;margin:5px 0;border-radius:8px'>👤 "+d[k].name+"<br>🎮 FF UID: "+d[k].uid+"<br>📱 "+d[k].phone+"<br>🔑 "+d[k].pass+"</div>"}});
+fetch(DB+"/matches.json").then(r=>r.json()).then(d=>{matches.innerHTML="";for(var k in d){matches.innerHTML+="<div style='background:#222;padding:10px;margin:5px 0;border-radius:8px'>"+d[k].title+" | Entry ₹"+d[k].entry+" | Prize ₹"+d[k].prize+"<br>"+d[k].time+" <button onclick=\"del('"+k+"')\">Delete</button></div>"}});
+}
+function addMatch(){fetch(DB+"/matches.json",{method:"POST",body:JSON.stringify({title:mt.value,entry:me.value,prize:mp.value,time:md.value})}).then(()=>{alert("Match add ho gaya");load()})}
+function del(k){fetch(DB+"/matches/"+k+".json",{method:"DELETE"}).then(load)}
+</script>
