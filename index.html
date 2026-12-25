@@ -432,3 +432,28 @@ if(l)window.open(l,'_blank');else alert('Video jald aayega');
 }
 });
 </script>
+<script>
+function loadMatches(){
+var list=null;
+for(var i=0;i<localStorage.length;i++){
+try{
+var v=JSON.parse(localStorage.getItem(localStorage.key(i)));
+if(Array.isArray(v)&&v.length&&typeof v[0]=='object'&&(v[0].title||v[0].name||v[0].matchName)){list=v;break}
+}catch(e){}
+}
+document.querySelectorAll('div,p').forEach(function(e){
+if(e.textContent.trim()=='Match load ho raha hai...'){
+if(!list){e.textContent='Abhi koi match nahi hai';return}
+e.innerHTML=list.map(function(m){
+return '<div style="background:#1a1a2e;padding:15px;margin:10px 0;border-radius:12px;color:#fff">'
++(m.image||m.img?'<img src="'+(m.image||m.img)+'" style="width:100%;border-radius:10px">':'')
++'<h3>'+(m.title||m.name||m.matchName)+'</h3>'
++'<p>Entry ₹'+(m.entry||m.entryFee||m.fee||'')+' | Prize ₹'+(m.prize||m.prizePool||'')+'</p>'
++'<p>'+(m.map||'')+' | '+(m.mode||m.type||'')+' | '+(m.date||'')+' '+(m.time||'')+'</p>'
++'<button style="background:#25D366;color:#fff;border:0;padding:12px 25px;border-radius:8px;font-weight:bold">Join Karo</button></div>';
+}).join('');
+}
+});
+}
+setTimeout(loadMatches,1000);
+</script>
