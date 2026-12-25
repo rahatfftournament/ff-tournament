@@ -337,3 +337,16 @@ var cur=localStorage.getItem('ffCurrent');
 if(cur)showUser(cur);
 </script>
 <a href="https://t.me/tm_rahat" target="_blank" style="position:fixed;bottom:20px;right:20px;background:#229ED9;color:#fff;padding:14px 20px;border-radius:30px;font-weight:bold;text-decoration:none;z-index:9999;box-shadow:0 4px 15px rgba(0,0,0,.4)">✈️ Telegram Support</a>
+<script>
+var tg=localStorage.getItem('telegramLink')||'https://t.me/tm_rahat';
+var wa=localStorage.getItem('whatsappNum')||'8787348564';
+document.querySelectorAll('a').forEach(function(a){
+if(a.textContent.includes('Telegram'))a.href=tg;
+});
+var w=document.createElement('a');
+w.href='https://wa.me/91'+wa;
+w.target='_blank';
+w.textContent='💬 WhatsApp Support';
+w.style.cssText='position:fixed;bottom:80px;right:20px;background:#25D366;color:#fff;padding:14px 20px;border-radius:30px;font-weight:bold;text-decoration:none;z-index:9999;box-shadow:0 4px 15px rgba(0,0,0,.4)';
+document.body.appendChild(w);
+</script>
