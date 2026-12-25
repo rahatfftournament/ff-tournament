@@ -274,3 +274,19 @@ d.style.display=show?'block':'none';
 });
 },200);
 </script>
+<script>
+var v=document.createElement('div');
+v.style.cssText='background:#1a1a2e;padding:15px;margin:10px;border-radius:12px;color:#fff';
+v.innerHTML='<h3>🎥 Video Links</h3><p>💳 How to Deposit YouTube Link</p><input id="depVid" style="width:100%;padding:12px;border-radius:8px" placeholder="https://youtube.com/..."><p>🎮 How to Join YouTube Link</p><input id="joinVid" style="width:100%;padding:12px;border-radius:8px" placeholder="https://youtube.com/..."><button id="vidSave" style="width:100%;padding:12px;margin-top:10px;background:red;color:#fff;border:0;border-radius:8px;font-weight:bold">Save Karo</button>';
+document.body.prepend(v);
+document.getElementById('depVid').value=localStorage.getItem('depositVideo')||'';
+document.getElementById('joinVid').value=localStorage.getItem('joinVideo')||'';
+document.getElementById('vidSave').onclick=function(){
+localStorage.setItem('depositVideo',document.getElementById('depVid').value.trim());
+localStorage.setItem('joinVideo',document.getElementById('joinVid').value.trim());
+alert('Video link save ho gaya ✅');
+};
+setInterval(function(){
+v.style.display=sessionStorage.getItem('adminLogged')=='1'?'block':'none';
+},200);
+</script>
