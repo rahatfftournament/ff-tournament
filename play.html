@@ -1,0 +1,19 @@
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<body style="background:#111;color:#fff;font-family:sans-serif;padding:15px">
+<h2>🎮 FF Tournament</h2>
+<h3>Register Karo</h3>
+<input id="n" placeholder="Tumhara Naam" style="width:100%;padding:12px;margin:4px 0">
+<input id="u" placeholder="Free Fire UID" style="width:100%;padding:12px;margin:4px 0">
+<input id="ph" placeholder="Mobile Number" style="width:100%;padding:12px;margin:4px 0">
+<input id="pw" type="password" placeholder="Password" style="width:100%;padding:12px;margin:4px 0">
+<button onclick="reg()" style="width:100%;padding:13px;background:orange;border:0;font-weight:bold">REGISTER</button>
+<p id="msg"></p>
+<h3>🏆 Aane Wale Matches</h3><div id="matches">Loading...</div>
+<script>
+var DB="https://rahatff-22668-default-rtdb.firebaseio.com";
+function reg(){
+if(!n.value||!u.value||!ph.value||!pw.value){alert("Sab bharo");return}
+fetch(DB+"/users.json",{method:"POST",body:JSON.stringify({name:n.value,uid:u.value,phone:ph.value,pass:pw.value})}).then(()=>{msg.innerHTML="✅ Register ho gaya!";n.value=u.value=ph.value=pw.value=""});
+}
+fetch(DB+"/matches.json").then(r=>r.json()).then(d=>{matches.innerHTML="";if(!d)matches.innerHTML="Abhi koi match nahi";for(var k in d){matches.innerHTML+="<div style='background:#222;padding:12px;margin:6px 0;border-radius:8px'>🎮 "+d[k].title+"<br>Entry ₹"+d[k].entry+" | Prize ₹"+d[k].prize+"<br>🕐 "+d[k].time+"</div>"}});
+</script>
