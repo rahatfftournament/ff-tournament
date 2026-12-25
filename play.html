@@ -183,3 +183,40 @@ function openHistory2(type){
   type=='win'?'🏆 WIN HISTORY':type=='pay'?'💳 PAYMENT HISTORY':'🎮 MATCH HISTORY';
 }
    </script>
+<script>
+var oldHow=openHow;
+openHow=function(){
+ oldHow();
+ var box=document.querySelector('#howModal .box');
+ if(!document.getElementById('howFrame')){
+  var f=document.createElement('iframe');
+  f.id='howFrame';f.style.cssText='width:100%;height:220px;border:2px solid #ff8c00;border-radius:14px;margin:10px 0';
+  f.allowFullscreen=true;
+  box.insertBefore(f,box.children[1]);
+ }
+ fetch(DB+"/settings.json").then(r=>r.json()).then(d=>{
+  if(d&&d.howVideo){
+   var id=d.howVideo.match(/(?:v=|youtu\.be\/|shorts\/)([\w-]{6,})/);
+   howFrame.src=id?("https://www.youtube.com/embed/"+id[1]):d.howVideo;
+   howFrame.style.display='block';
+  }else howFrame.style.display='none';
+ });
+};
+</script>
+<style>
+body{background:radial-gradient(circle at 50% 0%,#063d1e,#050505 65%)!important;border-color:#00e676!important;box-shadow:inset 0 0 40px rgba(0,230,118,.55)!important;animation:none!important}
+h1{color:#fff!important;text-shadow:0 0 14px rgba(0,230,118,.8)!important;font-size:42px!important}
+h1 span{color:#00e676!important}
+.card{background:rgba(8,20,13,.96)!important;border:2px solid #00e676!important;box-shadow:0 0 20px rgba(0,230,118,.55)!important;animation:none!important;border-radius:22px!important}
+h3{color:#00e676!important;animation:none!important;letter-spacing:2px}
+label{color:#00e676!important}
+input{background:#0d1510!important;border:1px solid #1f3d2a!important;border-radius:12px!important}
+input:focus{outline:none;border-color:#00e676!important;box-shadow:0 0 14px rgba(0,230,118,.7)}
+.bigbtn{background:linear-gradient(90deg,#00c853,#00e676)!important;color:#04150a!important;box-shadow:0 0 20px rgba(0,230,118,.75)!important}
+#alink{color:#00e676!important}
+</style>
+<script>
+if(typeof mode!=='undefined'&&mode=='reg')toggle();
+document.querySelector('.wrap div div').style.borderColor='#00e676';
+document.querySelector('.wrap div div').style.boxShadow='0 0 25px #00e676';
+</script>
