@@ -123,5 +123,87 @@ async function del(k){if(!confirm("Pakka delete?"))return;await fetch(DB+"/"+k+"
 function pay(){if(!me)return alert("Pehle upar Login karo");location.href=link}
 function done(){if(!me)return alert("Pehle upar Login karo");window.open("https://wa.me/"+wa+"?text=Paid "+amt+" Name "+el("n").value+" UID "+el("u").value)}
 load();
-</script></body></html>
-                     
+</script>
+</body></html>
+<style>#authPage{position:fixed;inset:0;background:#040806;z-index:9999;overflow:auto;padding:20px}
+.authCard{max-width:420px;margin:20px auto;background:#0a100d;border:2px solid #00e676;border-radius:26px;padding:30px 24px;box-shadow:0 0 30px #00e67666;text-align:center;color:#fff;font-family:Arial}
+.authCard h1{margin:10px 0 0;letter-spacing:2px}.authCard h1 span{color:#00e676}
+.authCard p{color:#aaa;letter-spacing:3px;font-size:12px}
+.authCard input{width:100%;box-sizing:border-box;padding:16px;margin:8px 0;background:#0d1512;border:1px solid #2b3a33;border-radius:14px;color:#fff;font-size:15px}
+.authBtn{width:100%;padding:16px;margin-top:12px;background:#00e676;border:0;border-radius:14px;font-weight:bold;font-size:16px}
+.shield{font-size:52px}</style>
+<div id="authPage"><div class="authCard">
+<div class="shield">🛡️</div><h1>FF <span>TOURNAMENT</span></h1><p>CREATE ACCOUNT</p>
+<input id="auser" placeholder="USER NAME"><input id="auid" placeholder="FREE FIRE UID">
+<input id="apass" type="password" placeholder="PASSWORD"><input id="apass2" type="password" placeholder="CONFIRM PASSWORD">
+<button class="authBtn" onclick="registerAuth()">REGISTER NOW</button>
+<p id="amsg2" style="letter-spacing:0"></p>
+<p style="letter-spacing:0">Account hai to wahi Username + Password likho, login ho jayega</p>
+</div></div> 
+<script>
+if(localStorage.getItem("me"))document.getElementById("authPage").style.display="none";
+function registerAuth(){
+var u=document.getElementById("auser").value.trim();
+var uid=document.getElementById("auid").value.trim();
+var p=document.getElementById("apass").value;
+var p2=document.getElementById("apass2").value;
+var m=document.getElementById("amsg2");
+if(!u||!uid||p.length<4){m.style.color="#ff5252";m.innerText="Sab bharo, password 4 se bada rakho";return}
+var users={};try{users=JSON.parse(localStorage.getItem("authUsers"))||{}}catch(e){}
+if(users[u]){
+if(users[u].pass!=p){m.style.color="#ff5252";m.innerText="Password galat hai";return}
+uid=users[u].uid;
+}else{
+if(p!=p2){m.style.color="#ff5252";m.innerText="Dono password ek jaise nahi hain";return}
+users[u]={pass:p,uid:uid};localStorage.setItem("authUsers",JSON.stringify(users));
+}
+localStorage.setItem("me",JSON.stringify({ffname:u,uid:uid}));
+location.reload();
+}
+</script>
+<script>
+registerAuth=async function(){
+var u=document.getElementById("auser").value.trim();
+var uid=document.getElementById("auid").value.trim();
+var p=document.getElementById("apass").value;
+var p2=document.getElementById("apass2").value;
+var m=document.getElementById("amsg2");
+if(!u||!uid||p.length<4){m.style.color="#ff5252";m.innerText="Sab bharo, password 4 se bada rakho";return}
+var users={};try{users=JSON.parse(localStorage.getItem("authUsers"))||{}}catch(e){}
+var isNew=false;
+if(users[u]){
+if(users[u].pass!=p){m.style.color="#ff5252";m.innerText="Password galat hai";return}
+uid=users[u].uid;
+}else{
+if(p!=p2){m.style.color="#ff5252";m.innerText="Dono password ek jaise nahi hain";return}
+users[u]={pass:p,uid:uid};localStorage.setItem("authUsers",JSON.stringify(users));isNew=true;
+}
+localStorage.setItem("me",JSON.stringify({ffname:u,uid:uid}));
+if(isNew){
+m.style.color="#00e676";m.innerText="Account ban gaya, WhatsApp khul raha hai...";
+try{await fetch(DB.replace(/\/[^\/]*$/,"/users")+".json",{method:"POST",body:JSON.stringify({username:u,uid:uid,time:new Date().toLocaleString()})})}catch(e){}
+window.open("https://wa.me/"+wa+"?text="+encodeURIComponent("New Register\nUsername: "+u+"\nFF UID: "+uid));
+}
+document.getElementById("authPage").style.display="none";
+if(typeof showUser=="function")showUser();
+}
+  </script>
+<script>
+var regDiv=document.createElement("div");
+regDiv.innerHTML="<h3>👥 Register Hue Player</h3><div id='regList'>Load ho raha hai...</div>";
+regDiv.style.cssText="background:#111;border:1px solid #00e676;border-radius:14px;padding:16px;margin:16px;color:#fff";
+(document.getElementById("admin")||document.body).appendChild(regDiv);
+async function loadRegs(){
+if(typeof isAdmin=="undefined"||!isAdmin){regDiv.style.display="none";return}
+regDiv.style.display="block";
+try{
+var r=await fetch(DB.replace(/\/[^\/]*$/,"/users")+".json");
+var j=await r.json();
+var arr=Object.values(j||{}).reverse();
+document.getElementById("regList").innerHTML=arr.length?arr.map(function(x){
+return "<p>👤 <b>"+x.username+"</b> | UID: "+x.uid+"<br><small>"+(x.time||"")+"</small></p>"
+}).join(""):"Abhi koi register nahi hua";
+}catch(e){document.getElementById("regList").innerText="List load nahi hui"}
+}
+setInterval(loadRegs,5000);loadRegs();
+</script>
