@@ -211,3 +211,32 @@ localStorage.setItem('whatsappNum',document.getElementById('waNum').value.trim()
 alert('Save ho gaya ✅');
 };
 </script>
+<script>
+var d=document.createElement('div');
+d.style.cssText='background:#1a1a2e;padding:15px;margin:10px;border-radius:12px;color:#fff';
+d.innerHTML='<h2>⚙️ Customer Site Control</h2>'
++'<p>✈️ Telegram Link</p><input id="cTg" style="width:100%;padding:12px;border-radius:8px">'
++'<p>💬 WhatsApp Number</p><input id="cWa" style="width:100%;padding:12px;border-radius:8px">'
++'<p>💳 How to Deposit Text</p><textarea id="cDep" rows="4" style="width:100%;padding:12px;border-radius:8px"></textarea>'
++'<p>🎮 How to Join Text</p><textarea id="cJoin" rows="4" style="width:100%;padding:12px;border-radius:8px"></textarea>'
++'<p><label><input type="checkbox" id="cMenu"> ☰ Menu Dikhayo</label></p>'
++'<p><label><input type="checkbox" id="cSup"> 🛟 Support Button Dikhayo</label></p>'
++'<button id="cSave" style="width:100%;padding:14px;background:#25D366;color:#fff;border:0;border-radius:8px;font-weight:bold">💾 Sab Save Karo</button>';
+document.body.prepend(d);
+function g(id){return document.getElementById(id)}
+g('cTg').value=localStorage.getItem('telegramLink')||'https://t.me/tm_rahat';
+g('cWa').value=localStorage.getItem('whatsappNum')||'8787348564';
+g('cDep').value=localStorage.getItem('depositGuide')||'';
+g('cJoin').value=localStorage.getItem('joinGuide')||'';
+g('cMenu').checked=localStorage.getItem('menuOn')!='off';
+g('cSup').checked=localStorage.getItem('supportOn')!='off';
+g('cSave').onclick=function(){
+localStorage.setItem('telegramLink',g('cTg').value.trim());
+localStorage.setItem('whatsappNum',g('cWa').value.trim());
+localStorage.setItem('depositGuide',g('cDep').value.replace(/\n/g,'<br>'));
+localStorage.setItem('joinGuide',g('cJoin').value.replace(/\n/g,'<br>'));
+localStorage.setItem('menuOn',g('cMenu').checked?'on':'off');
+localStorage.setItem('supportOn',g('cSup').checked?'on':'off');
+alert('Sab save ho gaya ✅');
+};
+</script>
