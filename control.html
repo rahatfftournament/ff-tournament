@@ -49,7 +49,7 @@ h3{color:#ff8c00;animation:rainbow 3s linear infinite}
 </div>
 <script>
 var DB="https://rahatff-22668-default-rtdb.firebaseio.com";
-function go(){if(p.value=="rahat123"){login.style.display="none";panel.style.display="block";load()}else alert("Galat password")}
+function go(){if(p.value=="rahat786"){login.style.display="none";panel.style.display="block";load()}else alert("Galat password")}
 function load(){
 fetch(DB+"/settings.json").then(r=>r.json()).then(d=>{if(d){sname.value=d.name||"";sbanner.value=d.banner||"";snotice.value=d.notice||""}});
 fetch(DB+"/users.json").then(r=>r.json()).then(d=>{users.innerHTML="";var c=0;for(var k in d){c++;users.innerHTML+="<div style='background:#1e1e1e;border:1px solid #ff8c00;padding:11px;margin:6px 0;border-radius:11px'>👤 <b>"+d[k].name+"</b><br>🎮 UID: "+d[k].uid+"<br>📱 "+d[k].phone+"</div>"}pcount.innerText=c;if(!c)users.innerHTML="Koi player nahi"});
