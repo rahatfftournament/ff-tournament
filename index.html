@@ -541,3 +541,17 @@ if(t=='☰'||t=='≡')b.style.display=logged?'block':'none';
 });
 },300);
 </script>
+<script>
+document.addEventListener('click',function(e){
+var t=e.target.textContent||'';
+if(t.includes('Join Karo')||t.includes('Payment Karo')){
+var user=localStorage.getItem('ffCurrent')||'customer';
+var utr=prompt('Payment ke baad UTR number likho:');
+if(!utr)return;
+fetch('https://rahatff-22668-default-rtdb.firebaseio.com/joins.json',{
+method:'POST',
+body:JSON.stringify({user:user,utr:utr,status:'pending',time:new Date().toLocaleString()})
+}).then(function(){alert('Join request Admin ko bhej di ✅ Approve hone ka wait karo');});
+}
+});
+</script>
