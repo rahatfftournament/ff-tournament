@@ -391,3 +391,13 @@ menu.querySelector('#mi').appendChild(b);
 });
 mb.onclick=function(){menu.style.left=menu.style.left=='0px'?'-280px':'0px'};
 </script>
+<script>
+if(localStorage.getItem('menuOn')=='off'){
+document.querySelectorAll('button').forEach(function(b){if(b.textContent=='☰')b.style.display='none'});
+}
+if(localStorage.getItem('supportOn')=='off'){
+document.querySelectorAll('a').forEach(function(a){
+if(a.textContent.includes('WhatsApp')||a.textContent.includes('Telegram'))a.style.display='none';
+});
+}
+</script>
