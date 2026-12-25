@@ -324,4 +324,7 @@ document.addEventListener('click',function(e){if(e.target.textContent.trim()!='L
 <script>
 document.addEventListener('click',function(e){if(!e.target.textContent.includes('LOGIN'))return;e.preventDefault();e.stopPropagation();document.querySelectorAll('*').forEach(function(x){if(x.style&&x.style.display=='none')x.style.display='block'});alert('Admin khul gaya, neeche scroll karo')},true);
 </script>
+<script>
+setInterval(function(){var bs=[].filter.call(document.querySelectorAll('button'),function(b){return b.textContent.includes('Approve')||b.textContent.includes('Reject')});if(!bs.length||bs[0].dataset.fix)return;fetch('https://rahatff-22668-default-rtdb.firebaseio.com/joins.json').then(function(r){return r.json()}).then(function(d){var keys=Object.keys(d).reverse();var cards=[];bs.forEach(function(b){var c=b.parentElement;if(cards.indexOf(c)<0)cards.push(c)});bs.forEach(function(b){b.dataset.fix=1;var i=cards.indexOf(b.parentElement);var k=keys[i];b.onclick=function(){var s=b.textContent.includes('Approve')?'approved':'rejected';fetch('https://rahatff-22668-default-rtdb.firebaseio.com/joins/'+k+'.json',{method:'PATCH',body:JSON.stringify({status:s})}).then(function(){alert(s);location.reload()})}})})},2000);
+</script>
 
