@@ -464,3 +464,11 @@ for(var i=0;i<localStorage.length;i++)k.push(localStorage.key(i));
 alert('Data: '+k.join(', '));
 },2000);
 </script>
+<script>
+var k=[];
+for(var i=0;i<localStorage.length;i++)k.push(localStorage.key(i));
+var d=document.createElement('div');
+d.style.cssText='background:yellow;color:#000;padding:15px;position:relative;z-index:99999;font-weight:bold;word-break:break-all';
+d.textContent='DATA: '+k.join(' , ');
+document.body.prepend(d);
+</script>
