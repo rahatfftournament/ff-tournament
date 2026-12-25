@@ -300,3 +300,39 @@ if(box)box.style.display=loginHoGaya?'':'none';
 }});
 },500);
 </script>
+<script>
+function showUser(u){
+document.getElementById('authBox').style.display='none';
+document.getElementById('signupBox').style.display='none';
+var b=document.getElementById('userBox');
+b.style.display='block';
+var w=b.querySelector('h3');
+if(w)w.textContent='👋 Welcome, '+u;
+}
+window.openSignup=function(){
+document.getElementById('authBox').style.display='none';
+document.getElementById('signupBox').style.display='block';
+};
+window.signup=function(){
+var i=document.querySelectorAll('#signupBox input');
+var u=i[0].value.trim(),p=i[2].value.trim();
+if(!u||!p)return alert('Username aur Password bharo');
+var users=JSON.parse(localStorage.getItem('ffUsers')||'{}');
+if(users[u])return alert('Ye username pehle se hai');
+users[u]=p;
+localStorage.setItem('ffUsers',JSON.stringify(users));
+localStorage.setItem('ffCurrent',u);
+alert('Account ban gaya ✅');
+showUser(u);
+};
+window.userLogin=function(){
+var u=document.getElementById('lu').value.trim();
+var p=document.getElementById('lp').value.trim();
+var users=JSON.parse(localStorage.getItem('ffUsers')||'{}');
+if(users[u]!==p)return alert('Username ya Password galat hai');
+localStorage.setItem('ffCurrent',u);
+showUser(u);
+};
+var cur=localStorage.getItem('ffCurrent');
+if(cur)showUser(cur);
+</script>
