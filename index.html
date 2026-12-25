@@ -472,3 +472,29 @@ d.style.cssText='background:yellow;color:#000;padding:15px;position:relative;z-i
 d.textContent='DATA: '+k.join(' , ');
 document.body.prepend(d);
 </script>
+<script>
+setInterval(function(){
+var logged=false;
+for(var i=0;i<localStorage.length;i++){
+var k=localStorage.key(i);
+if(/current|logged|session/i.test(k)&&localStorage.getItem(k))logged=true;
+}
+if(document.body.innerText.includes('Welcome,'))logged=true;
+document.querySelectorAll('button').forEach(function(b){
+if(b.textContent=='☰')b.style.display=logged?'block':'none';
+});
+document.querySelectorAll('a').forEach(function(a){
+if(a.textContent.includes('WhatsApp')||a.textContent.includes('Telegram'))
+a.style.display=logged?'block':'none';
+});
+var jc=document.getElementById('joinCard');
+if(jc&&!logged)jc.style.display='none';
+document.querySelectorAll('h1,h2,h3').forEach(function(h){
+if(/aaj ke match|join karo/i.test(h.textContent)){
+var card=h.parentElement;
+if(!logged)card.style.display='none';
+else if(!/join karo/i.test(h.textContent))card.style.display='block';
+}
+});
+},500);
+</script>
