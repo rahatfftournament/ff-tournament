@@ -315,3 +315,6 @@ fetch(DB+'room.json',{method:'PUT',body:JSON.stringify({id:document.getElementBy
 };
 loadJoins();setInterval(loadJoins,5000);
 </script>
+<script>
+document.addEventListener('click',function(e){if(!e.target.textContent.includes('Approve'))return;e.preventDefault();e.stopPropagation();var box=e.target;while(box&&!box.textContent.includes('UTR'))box=box.parentElement;var m=box?box.textContent.match(/UTR:\s*(\d+)/):null;if(!m)return alert('UTR nahi mila');fetch('https://rahatff-22668-default-rtdb.firebaseio.com/joins.json').then(function(r){return r.json()}).then(function(d){var k=Object.keys(d||{}).find(function(x){return String(d[x].utr)==m[1]});if(!k)return alert('Request nahi mili');return fetch('https://rahatff-22668-default-rtdb.firebaseio.com/joins/'+k+'.json',{method:'PATCH',body:JSON.stringify({status:'approved'})})}).then(function(){alert('Approve ho gaya');location.reload()}).catch(function(){alert('Net error')})},true);
+</script>
